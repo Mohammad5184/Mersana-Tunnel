@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="330" viewBox="0 0 1080 330" role="img" aria-labelledby="title desc">
+  <title id="title">MTUN Standalone v0.1 — installer menu preview</title>
+  <desc id="desc">Illustration of the four options printed by the installer. Not a live terminal capture.</desc>
+  <rect width="1080" height="330" rx="18" fill="#101418"/>
+  <g font-family="DejaVu Sans Mono, Liberation Mono, Consolas, monospace" font-size="23">
+    <text x="32" y="49" font-size="25" font-weight="bold" fill="#4ade80">MTUN Standalone v0.1</text>
+    <path d="M32 72 H1048" stroke="#334155" stroke-width="1"/>
+    <g fill="#f1f5f9">
+      <text x="32" y="113">1) Client (initiates SSH; run first to obtain public key)</text>
+      <text x="32" y="151">2) Listener (accepts SSH)</text>
+      <text x="32" y="189">3) Status and peer ping</text>
+      <text x="32" y="227">4) Remove managed services (retain keys/account)</text>
+    </g>
+    <path d="M32 251 H1048" stroke="#334155" stroke-width="1"/>
+    <text x="32" y="294" fill="#4ade80">Select 1-4 [3]:</text>
+    <rect x="258" y="275" width="12" height="23" rx="1" fill="#4ade80"/>
+  </g>
+</svg>
