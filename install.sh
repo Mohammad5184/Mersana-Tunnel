@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MTUN Standalone v0.1 - private IPv4 peer-to-peer link, Ubuntu 22.04/24.04.
+# MTUN Standalone v0.1.1 Preview - private IPv4 peer-to-peer link, Ubuntu 22.04/24.04/26.04.
 # No default-route, forwarding, NAT, firewall or management-sshd changes.
 set -Eeuo pipefail
 umask 077
@@ -67,7 +67,7 @@ status_link() {
 }
 action=${1:-}
 if [ -z "$action" ]; then
-    echo "MTUN Standalone v0.1"
+    echo "MTUN Standalone v0.1.1 Preview"
     echo "1) Client (initiates SSH; run first to obtain public key)"
     echo "2) Listener (accepts SSH)"
     echo "3) Status and peer ping"
@@ -95,7 +95,12 @@ esac
 
 . /etc/os-release
 [ "$ID" = ubuntu ] || die "Ubuntu required."
-case "$VERSION_ID" in 22.04|24.04) ;; *) die "Target releases: Ubuntu 22.04 / 24.04." ;; esac
+case "$VERSION_ID" in
+    22.04|24.04) ;;
+    26.04) echo "Ubuntu 26.04 detected: experimental compatibility preview." ;;
+    *) die "Target releases: Ubuntu 22.04 / 24.04 / 26.04." ;;
+esac
+echo "Detected Ubuntu $VERSION_ID"
 [ "$(ps -p 1 -o comm=)" = systemd ] || die "systemd required."
 [ -c /dev/net/tun ] || die "/dev/net/tun unavailable. Ask your VM provider."
 [ ! -f "$BASE/state" ] || die "Link already configured. Use status or remove."
